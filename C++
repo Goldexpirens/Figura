@@ -1,0 +1,377 @@
+#include <iostream>
+using namespace std;
+
+
+int main() {
+	setlocale(0, "");
+
+
+	int cheslo;
+	int a;
+	int visota;
+	int shirena;
+	
+
+	cout << "Программа - “Геометрические фигуры”\n" << "[ 1 ] Линия\n[ 2 ] Квадрат\n[ 3 ] Прямоугольник\n[ 4 ] Треугольник\n[ 5 ] Клетка\n[ 6 ] Крестик\n[ 7 ] Плюс\n[ 8 ] Ромб\n[ 9 ] Змейка\n[ 10 ] Квадрат в квадрате ";
+	cin >> a; 
+	cout << "\x1b[95m.";
+	system("cls");
+	int n = 0;
+	switch (a) {
+	case 1:
+		cout << "[ 1 ] Вертикально\n[ 2 ] Горизонтально\n";
+		cin >> a;
+		system("cls");
+		switch (a) {
+		case 1:
+			cout << "Ввидите длину линии:";
+			cin >> cheslo;
+			while (cheslo != 0) {
+				cout << "# \n";
+				cheslo -= 1;
+			}
+			break;
+		case 2:
+			cout << "Ввидите длину линии:";
+			cin >> cheslo;
+			while (cheslo != 0) {
+				cout << "# ";
+				cheslo -= 1;
+			}
+			break;
+		}
+		break;
+
+	case 2:
+		cout << "[ 1 ] Заполненный\n[ 2 ] Пустой\n[ 3 ] 1/4 Квадрата";
+		cin >> a;
+		system("cls");
+		switch (a) {
+		case 1:
+			cout << "Ввидите раммер квадрата:";
+			cin >> cheslo;
+			system("cls");
+
+			for (int y = 0; y < cheslo; y++)
+			{
+				for (int x = 0; x < cheslo; x++)
+				{
+
+					cout << "# ";
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+		case 2:
+			cout << "Ввидите раммер квадрата:";
+			cin >> cheslo;
+			system("cls");
+
+			for (int y = 0; y < cheslo; y++)
+			{
+				for (int x = 0; x < cheslo; x++)
+				{
+					if (y == 0 || x == 0 || x == cheslo - 1 || y == cheslo - 1) {
+						cout << "# ";
+					}
+
+					else {
+						cout << ". ";
+					}
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+		case 3:
+			cout << "Ввидите раммер квадрата:";
+			cin >> cheslo;
+			system("cls");
+			for (int y = 0; y < cheslo; y++)
+			{
+				for (int x = 0; x < cheslo; x++)
+				{
+					if (y > cheslo / 2 && x > cheslo / 2) {
+						cout << "\x1b[91m# ";
+					}
+					if (y < cheslo / 2 && x < cheslo / 2) {
+						cout << "\x1b[92m# ";
+					}
+					else {
+						cout << ". ";
+					}
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+
+		}
+		break;
+
+
+
+	case 3:
+		cout << "[ 1 ] Заполненный\n[ 2 ] Пустой\n";
+		cin >> a;
+		system("cls");
+		switch (a) {
+		case 1:
+			cout << "Ввидите высоту:";
+			cin >> visota;
+			cout << "Ввидите ширену:";
+			cin >> shirena;
+			system("cls");
+			for (int y = 0; y < visota; y++)
+			{
+				for (int x = 0; x < shirena; x++)
+				{
+
+					cout << "# ";
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+
+		case 2:
+			cout << "Ввидите высоту:";
+			cin >> visota;
+			cout << "Ввидите ширену:";
+			cin >> shirena;
+			system("cls");
+
+			for (int y = 0; y < visota; y++)
+			{
+				for (int x = 0; x < shirena; x++)
+				{
+					if (y == 0 || x == 0 || x == shirena - 1 || y == visota - 1) {
+						cout << "# ";
+					}
+					else {
+						cout << ". ";
+					}
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+		}
+
+		break;
+
+	case 4:
+		cout << "[ 1 ] Заполненный\n[ 2 ] Пустой\n";
+		cin >> a;
+		system("cls");
+		switch (a) {
+		case 1:
+			cout << "Ввидите размер:";
+			cin >> cheslo;
+
+			for (int y = 0; y < cheslo; y++)
+			{
+				for (int x = 0; x < 2 * cheslo - 1; x++)
+				{
+					if (x >= cheslo - y - 1 && x <= cheslo + y - 1) {
+						cout << "# ";
+					}
+					else {
+						cout << ". ";
+					}
+
+
+				}
+				cout << "\n";
+
+
+			}
+			break;
+
+		case 2:
+			cout << "Ввидите размер:";
+			cin >> cheslo;
+
+			for (int y = 0; y < cheslo; y++)
+			{
+				for (int x = 0; x < cheslo; x++)
+				{
+					if (x == cheslo / 2 and y == 0 || x == cheslo / 2 + y || x == cheslo / 2 - y || y == cheslo / 2) {
+						cout << "# ";
+					}
+					else {
+						cout << ". ";
+					}
+
+
+				}
+				cout << "\n";
+
+			}
+			break;
+
+		}
+		break;
+
+	case 5:
+		cin >> cheslo;
+		for (int y = 0; y < cheslo; y++)
+		{
+			for (int x = 0; x < cheslo; x++)
+			{
+				if (x % 2 || y % 2) {
+					cout << "# ";
+				}
+				else {
+					cout << ". ";
+				}
+
+
+			}
+
+			cout << "\n";
+
+		}
+		break;
+	case 6:
+		cin >> cheslo;
+		for (int y = 0; y < cheslo; y++)
+		{
+			for (int x = 0; x < cheslo; x++)
+			{
+				if (y == x || y + x == cheslo - 1) {
+					cout << "# ";
+				}
+				else {
+					cout << ". ";
+				}
+
+
+			}
+
+			cout << "\n";
+
+		}
+		break;
+	case 7:
+		cin >> cheslo;
+		for (int y = 0; y < cheslo; y++)
+		{
+			for (int x = 0; x < cheslo; x++)
+			{
+				if (y == cheslo / 2 || x == cheslo / 2) {
+					cout << "# ";
+				}
+				else {
+					cout << ". ";
+				}
+
+
+			}
+
+			cout << "\n";
+
+		}
+		break;
+	case 8:
+		cin >> cheslo;
+
+		for (int y = 0; y < cheslo; y++)
+		{
+			for (int x = 0; x < cheslo; x++)
+			{
+				int yy = cheslo - 1 - y;
+				if (x == cheslo / 2 and yy == 0 || x == cheslo / 2 + yy || x == cheslo / 2 - yy || x == cheslo / 2 and y == 0 || x == cheslo / 2 + y || x == cheslo / 2 - y) {
+					cout << "# ";
+				}
+				else {
+					cout << ". ";
+				}
+
+
+			}
+
+			cout << "\n";
+
+		}
+		break;
+
+	case 9:
+		
+		cin >> cheslo;
+
+		for (int y = 0; y < cheslo; y++)
+		{
+			if (y % 2 == 0) {
+				for (int x = 0; x < cheslo; x++)
+				{
+					cout << "#";
+				}
+			}
+			else {
+				for (int x = 0; x < cheslo; x++)
+				{
+					if (y % 4 == 1 && x == n - 1 || y % 4 == 3 && x == 0) {
+						cout << "#";
+					}	
+					else
+					{
+						cout << "* ";
+					}
+
+				}
+
+			}
+			
+
+			cout << "\n";
+
+		}
+
+	break;
+	
+
+	case 10:
+		cin >> cheslo;
+		for (int y = 0; y < cheslo; y++)
+		{
+			for (int x = 0; x < cheslo; x++)
+			{
+				if (y == 0|| y ==cheslo-1 || x== 0 || x ==  cheslo-1  ) {
+					cout << "# ";
+				}
+				else if (y>=cheslo/4 &&	y<=cheslo - cheslo/4 -1 && x>=cheslo/4 && x<= cheslo - cheslo/4-1) {
+					cout << "# ";
+				}
+				else {
+					cout << ". ";
+				}
+
+
+			}
+			cout << "\n";
+
+		}
+		break;
+
+	}
+	
+	
+	return 0;
+}
+	
+
+
+
+
